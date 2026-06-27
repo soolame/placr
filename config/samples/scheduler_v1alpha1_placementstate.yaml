@@ -1,0 +1,9 @@
+apiVersion: scheduler.scheduler.io/v1alpha1
+kind: PlacementState
+metadata:
+  labels:
+    app.kubernetes.io/name: placr
+    app.kubernetes.io/managed-by: kustomize
+  name: placementstate-sample
+spec:
+  # TODO(user): Add fields here

@@ -1,0 +1,29 @@
+# This rule is not used by the project placr itself.
+# It is provided to allow the cluster admin to help manage permissions for users.
+#
+# Grants read-only access to scheduler.scheduler.io resources.
+# This role is intended for users who need visibility into these resources
+# without permissions to modify them. It is ideal for monitoring purposes and limited-access viewing.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: placr
+    app.kubernetes.io/managed-by: kustomize
+  name: placementstate-viewer-role
+rules:
+- apiGroups:
+  - scheduler.scheduler.io
+  resources:
+  - placementstates
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - scheduler.scheduler.io
+  resources:
+  - placementstates/status
+  verbs:
+  - get

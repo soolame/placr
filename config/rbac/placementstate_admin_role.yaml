@@ -1,0 +1,27 @@
+# This rule is not used by the project placr itself.
+# It is provided to allow the cluster admin to help manage permissions for users.
+#
+# Grants full permissions ('*') over scheduler.scheduler.io.
+# This role is intended for users authorized to modify roles and bindings within the cluster,
+# enabling them to delegate specific permissions to other users or groups as needed.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: placr
+    app.kubernetes.io/managed-by: kustomize
+  name: placementstate-admin-role
+rules:
+- apiGroups:
+  - scheduler.scheduler.io
+  resources:
+  - placementstates
+  verbs:
+  - '*'
+- apiGroups:
+  - scheduler.scheduler.io
+  resources:
+  - placementstates/status
+  verbs:
+  - get
