@@ -1,0 +1,13 @@
+name: My Scheduled Workflow
+
+on:
+  schedule:
+    - cron: '0 9 * * *' # Example: Runs daily at 9:00 AM UTC
+  workflow_dispatch:   # This line enables the manual trigger button
+
+jobs:
+  my_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run a script
+        run: echo "The workflow is running!"
